@@ -5,9 +5,9 @@ class IntraFramePeakTracker:
         pass
     
     def update(self, frame_dets):
-        best_score = - np.Inf
+        best_score = - np.inf
         visi = False
-        x, y = - np.Inf, - np.Inf
+        x, y = - np.inf, - np.inf
         for det in frame_dets:
             score = det['score']
             if score > best_score:

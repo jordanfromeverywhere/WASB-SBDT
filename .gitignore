@@ -1,3 +1,10 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Training outputs and downloaded weights. Large and regenerable; the
+# pretrained weights come from the upstream nttcom release.
+src/outputs/
+pretrained_weights/
+*.pth
+*.pth.tar

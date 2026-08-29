@@ -11,6 +11,8 @@ from .soccer import Soccer
 from .soccer import get_clips as get_soccer_clips
 from .basketball import Basketball
 from .basketball import get_clips as get_basketball_clips
+from .bowling import Bowling
+from .bowling import get_bowling_clips
 
 log = logging.getLogger(__name__)
 
@@ -20,6 +22,7 @@ __dataset_factory = {
     'badminton': Badminton,
     'volleyball': Volleyball,
     'basketball': Basketball,
+    'bowling': Bowling,
         }
 
 __video_clip_factory = {
@@ -28,6 +31,7 @@ __video_clip_factory = {
     'volleyball': get_volleyball_clips,
     'soccer': get_soccer_clips,
     'basketball': get_basketball_clips,
+    'bowling': get_bowling_clips,
         }
 
 def select_dataset(

@@ -1,0 +1,20 @@
+# WASB-SBDT dataset config for BowlTrax.
+# Copy to  WASB-SBDT/src/configs/dataset/bowling.yaml
+# Then select it with:  python main.py ... dataset=bowling
+#
+# Point root_dir at the folder produced by bowltrax_data.py (its --out dir).
+# Each `match` is a group of clips; each clip is one continuous shot's frames.
+
+name: bowling
+root_dir: C:/Users/cfran/Vault/StrikeR/footage/wasb_data_v2   # SAM2-labeled, downscaled long-side 720
+video_dirname: video                   # unused (we ingest frames, not videos)
+frame_dirname: frame
+csv_dirname: csv
+
+train:
+  matches: ['match1']                  # <-- EDIT: your training match groups
+  num_clip_ratio: 1.0
+
+test:
+  matches: ['test_match1']             # <-- EDIT: held-out match groups
+  num_clip_ratio: 1.0

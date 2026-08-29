@@ -1,0 +1,29 @@
+# Copy to WASB-SBDT/src/configs/runner/train.yaml
+# Keys match the (patched) Trainer in src/runners/train_and_test.py.
+name: train
+device: cuda
+gpus: [0]                 # <-- set to your GPU ids
+# keys read by VideosInferenceRunner (eval.py) during in-training video eval
+vis_result: False
+vis_hm: False
+vis_traj: False
+split: test
+max_epochs: 30
+best_model_name: best_model.pth.tar
+find_fp1_epochs: []
+fp1_filename:
+test:
+  run: False              # test_epoch path asserts 'not yet' in Trainer; use inference_video
+  epoch_start: 0
+  epoch_step: 5
+  run_before_train: False
+  run_after_train_with_best: False
+inference_video:
+  run: True               # working eval path; also drives best_model selection
+  epoch_start: 0
+  epoch_step: 5           # eval on held-out test_match every 5 epochs
+  run_before_train: False
+  run_after_train_with_best: True
+eval:
+  score_threshold: 0.5
+  dist_threshold: 8       # px hit tolerance; bumped for the larger bowling ball

@@ -16,7 +16,7 @@ from dataloaders import build_dataloader
 from losses import build_loss_criteria
 from optimizers import build_optimizer_and_scheduler
 from utils import save_checkpoint, set_seed, mkdir_if_missing, count_params, AverageMeter
-from .inference_videos import VideosInferenceRunner
+from .eval import VideosInferenceRunner
 from .base import BaseRunner
 from .runner_utils import train_epoch, test_epoch
 
@@ -78,6 +78,16 @@ class Trainer(BaseRunner):
         #print(self._run_inference_video, self._start_inference_video, self._step_inference_video, self._inference_video_before_train)
 
         self._model                     = build_model(cfg)
+        # Warm-start fine-tuning from a pretrained WASB checkpoint (e.g. tennis).
+        # build_model() only INIT_WEIGHTS from scratch; the detector.model_path is
+        # otherwise consumed only at eval time, so load it here for training too.
+        _ws_path = cfg['detector']['model_path'] if 'detector' in cfg else None
+        if _ws_path:
+            _ck = torch.load(_ws_path, map_location='cpu')
+            _sd = _ck['model_state_dict'] if 'model_state_dict' in _ck else _ck
+            _res = self._model.load_state_dict(_sd, strict=False)
+            log.info('warm-started model from {} (missing={}, unexpected={})'.format(
+                _ws_path, len(_res.missing_keys), len(_res.unexpected_keys)))
         log.info(self._model)
         log.info('# model params: (trainable) {}, (whole) {}'.format(count_params(self._model), count_params(self._model, only_trainable=False)))
         
@@ -116,8 +126,8 @@ class Trainer(BaseRunner):
         if self._inference_video_before_train:  
             self._vi_runner.run(model=self._model)
         
-        best_loss  = np.Inf
-        best_f1acc = -np.Inf
+        best_loss  = np.inf
+        best_f1acc = -np.inf
         #is_best    = False
         for epoch in range(self._max_epoch):
             log.info('(TRAIN) Epoch {}, lr: {}'.format(epoch+1, self._scheduler.get_last_lr()))
